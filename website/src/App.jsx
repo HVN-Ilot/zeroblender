@@ -1,3 +1,4 @@
+
 import { getCourses } from './api'
 import { useState, useEffect } from 'react'
 import { Box, BookOpen, Play, Menu, X, ArrowRight, Monitor, Award, Users } from 'lucide-react'
@@ -6,19 +7,20 @@ import './App.css'
 function App() {
   const [courseOpen, setCourseOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-const [courses, setCourses] = useState([])
-const [apiStatus, setApiStatus] = useState('Загрузка...')
+  const [courses, setCourses] = useState([])
+  const [apiStatus, setApiStatus] = useState('Загрузка...')
 
-useEffect(() => {
-  getCourses()
-    .then(data => {
-      setCourses(data.courses)
-      setApiStatus('Подключено')
-    })
-    .catch(() => {
-      setApiStatus('Сервер недоступен')
-    })
-}, [])
+  useEffect(() => {
+    getCourses()
+      .then(data => {
+        setCourses(data.courses)
+        setApiStatus('Подключено')
+      })
+      .catch(() => {
+        setApiStatus('Сервер недоступен')
+      })
+  }, [])
+
   return (
     <div className="app">
       <header className="navbar">
@@ -33,7 +35,9 @@ useEffect(() => {
           <a href="#about" onClick={() => setMenuOpen(false)}>О проекте</a>
         </nav>
 
-        <a href="#courses" className="nav-button">Начать обучение <ArrowRight size={17} /></a>
+        <a href="#courses" className="nav-button">
+          Начать обучение <ArrowRight size={17} />
+        </a>
 
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <X /> : <Menu />}
@@ -44,7 +48,8 @@ useEffect(() => {
         <section className="hero" id="home">
           <div className="hero-content">
             <div className="tag"><span></span> ОБУЧЕНИЕ BLENDER С НУЛЯ</div>
-            <h1>ТВОЙ ПУТЬ В<br />
+            <h1>
+              ТВОЙ ПУТЬ В<br />
               <span className="orange">МИР 3D</span> НАЧИНАЕТСЯ ЗДЕСЬ
             </h1>
             <p>
@@ -52,8 +57,12 @@ useEffect(() => {
               создавай собственные проекты и развивай творческие навыки.
             </p>
             <div className="hero-actions">
-              <a href="#courses" className="primary-button">Начать бесплатно <ArrowRight size={19} /></a>
-              <a href="#about" className="secondary-button"><Play size={17} /> О проекте</a>
+              <a href="#courses" className="primary-button">
+                Начать бесплатно <ArrowRight size={19} />
+              </a>
+              <a href="#about" className="secondary-button">
+                <Play size={17} /> О проекте
+              </a>
             </div>
             <div className="hero-note">
               <span><Users size={17} /> Для начинающих</span>
@@ -72,10 +81,12 @@ useEffect(() => {
             <div className="floating-label">3D / 001</div>
           </div>
         </section>
-<div className="api-status">
-  <span className={apiStatus === 'Подключено' ? 'status-dot online' : 'status-dot'}></span>
-  API: {apiStatus}
-</div>
+
+        <div className="api-status">
+          <span className={apiStatus === 'Подключено' ? 'status-dot online' : 'status-dot'}></span>
+          API: {apiStatus}
+        </div>
+
         <section className="stats">
           <div><strong>01</strong><span>Основной курс</span></div>
           <div><strong>100%</strong><span>Для начинающих</span></div>
@@ -100,22 +111,20 @@ useEffect(() => {
               </div>
               <span className="course-number">COURSE / 001</span>
             </div>
+
             <div className="course-info">
               <span className="course-label">ОСНОВНОЙ КУРС</span>
               <h3>{courses[0]?.title || 'Загрузка курса...'}</h3>
-              <p>
-                {courses[0]?.description || 'Загрузка описания...'}
-              </p>
+              <p>{courses[0]?.description || 'Загрузка описания...'}</p>
+
               <div className="course-meta">
                 <span><BookOpen size={16} /> {courses[0]?.lessons || 0} урока</span>
                 <span><Monitor size={16} /> Для начинающих</span>
               </div>
-              <button
-  className="course-button"
-  onClick={() => setCourseOpen(true)}
->
-  Начать обучение <ArrowRight size={18} />
-</button>
+
+              <button className="course-button" onClick={() => setCourseOpen(true)}>
+                Начать обучение <ArrowRight size={18} />
+              </button>
             </div>
           </div>
         </section>
@@ -129,58 +138,38 @@ useEffect(() => {
           </p>
         </section>
       </main>
+
       {courseOpen && (
-  <div className="course-overlay">
-    <div className="course-page">
-      <button
-        className="close-course"
-        onClick={() => setCourseOpen(false)}
-      >
-        <X size={24} />
-      </button>
+        <div className="course-overlay">
+          <div className="course-page">
+            <button className="close-course" onClick={() => setCourseOpen(false)}>
+              <X size={24} />
+            </button>
 
-      <span className="eyebrow">ZERO BLENDER / COURSE 001</span>
-      <h2>BLENDER С НУЛЯ</h2>
-      <p>Добро пожаловать на твой путь в мир 3D!</p>
+            <span className="eyebrow">ZERO BLENDER / COURSE 001</span>
+            <h2>{courses[0]?.title || 'BLENDER С НУЛЯ'}</h2>
+            <p>Добро пожаловать на твой путь в мир 3D!</p>
 
-      
-<div className="lesson-list">
-  {courses[0]?.lesson_list?.map((lesson) => (
-    <div className="lesson-item" key={lesson.id}>
-      <span>{String(lesson.id).padStart(2, '0')}</span>
-      <div>
-        <h3>{lesson.title}</h3>
-        <p>{lesson.description}</p>
-      </div>
-      <span className="lesson-badge">Скоро</span>
-    </div>
-  ))}
-</div>
-
-        <div className="lesson-item">
-          <span>02</span>
-          <div>
-            <h3>Установка программы</h3>
-            <p>Подготовка Blender к работе.</p>
+            <div className="lesson-list">
+              {courses[0]?.lesson_list?.map((lesson) => (
+                <div className="lesson-item" key={lesson.id}>
+                  <span>{String(lesson.id).padStart(2, '0')}</span>
+                  <div>
+                    <h3>{lesson.title}</h3>
+                    <p>{lesson.description}</p>
+                  </div>
+                  <span className="lesson-badge">Скоро</span>
+                </div>
+              ))}
+            </div>
           </div>
-          <badge>Скоро</badge>
         </div>
-
-        <div className="lesson-item">
-          <span>03</span>
-          <div>
-            <h3>Знакомство с интерфейсом</h3>
-            <p>Основные инструменты и рабочее пространство.</p>
-          </div>
-          <badge>Скоро</badge>
-        </div>
-      </div>
-    </div>
-  </div>
-)}
+      )}
 
       <footer>
-        <a href="#" className="logo"><span className="logo-icon">Z</span> ZERO<span className="orange">BLENDER</span></a>
+        <a href="#" className="logo">
+          <span className="logo-icon">Z</span> ZERO<span className="orange">BLENDER</span>
+        </a>
         <span>© 2026 Zero Blender. Все права защищены.</span>
       </footer>
     </div>
